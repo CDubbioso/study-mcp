@@ -1,0 +1,16 @@
+# Copy to sources.yaml (git-ignored, it holds your local paths) and edit.
+# Paths in `sources` are relative to `root`. Chunk file names are stored relative to `root` too,
+# which is what eval/questions.yaml uses.
+root: "C:/Users/you/OneDrive/Uni"
+
+sources:
+  # A folder with one subfolder per course: the first level below it is the course name.
+  - path: "Finance minor"
+    course_depth: 1
+  # A single course folder: give the course name directly.
+  - path: "Year 2/Neural Computing"
+    course: "Neural Computing"
+
+# Glob patterns (matched against the path relative to root) to leave out, e.g. full textbooks.
+exclude:
+  - "**/Full Book*.pdf"
