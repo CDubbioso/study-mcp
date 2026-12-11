@@ -14,7 +14,8 @@
 #   question  how you would actually type it while studying
 #   answer    1-2 sentences, the key fact a correct answer must contain (empty for unanswerable)
 #   sources   every place that answers it: file path relative to the inventory root,
-#             plus page (PDF), slide (pptx), or timestamp (transcript, "mm:ss")
+#             plus page (the PDF page number, not the printed one), slide (pptx),
+#             timestamp (transcript, "mm:ss") or line (transcript without timestamps)
 #             a retrieval counts as a hit if ANY listed source is in the top 5
 #
 # The three entries below are made-up examples of the format: replace them with your own.

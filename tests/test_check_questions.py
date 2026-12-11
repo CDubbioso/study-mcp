@@ -30,7 +30,7 @@ def test_source_needs_location_and_existing_file(tmp_path):
     qs = [{"id": "q", "course": "X", "type": "lookup", "question": "?", "answer": "y",
            "sources": [{"file": "real.pdf"}, {"file": "gone.pdf", "page": 2}]}]
     errors = check(qs, tmp_path)
-    assert "q: source real.pdf needs a page, slide or timestamp" in errors
+    assert "q: source real.pdf needs a page, slide, timestamp or line" in errors
     assert "q: file not found: gone.pdf" in errors
 
 

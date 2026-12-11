@@ -14,6 +14,8 @@ import argparse
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
+import logging
+logging.getLogger("pypdf").setLevel(logging.ERROR)
 
 KINDS = {
     ".pdf": "pdf",

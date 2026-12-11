@@ -44,8 +44,8 @@ def check(questions: list[dict], root: Path | None) -> list[str]:
             if "file" not in s:
                 errors.append(f"{qid}: a source has no file")
                 continue
-            if not any(k in s for k in ("page", "slide", "timestamp")):
-                errors.append(f"{qid}: source {s['file']} needs a page, slide or timestamp")
+            if not any(k in s for k in ("page", "slide", "timestamp", "line")):
+                errors.append(f"{qid}: source {s['file']} needs a page, slide, timestamp or line")
             if root is not None and not (root / s["file"]).exists():
                 errors.append(f"{qid}: file not found: {s['file']}")
     return errors
