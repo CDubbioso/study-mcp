@@ -1,0 +1,12 @@
+# secrets and environments
+.env
+.venv/
+__pycache__/
+*.egg-info/
+
+# private: your own course material, index and eval questions
+data/
+index/
+eval/questions.yaml
+eval/inventory.json
+eval/results/

@@ -1,0 +1,47 @@
+# Eval questions for the study-material search.
+#
+# Write these BEFORE building any search, so you don't pick questions your system already handles.
+# Copy this file to eval/questions.yaml (git-ignored, since it points at your private files)
+# and aim for 40-50 questions: 3-5 per course, mixed across the types below.
+#
+# Fields
+#   id        unique, e.g. nc-01 (course prefix + number)
+#   course    must match a course folder name from the inventory
+#   type      lookup        a fact stated on one slide/page ("What learning rate did lecture 4 use?")
+#             concept       an explanation that may span a few slides ("Why does ResNet use skip connections?")
+#             cross_course  the answer combines two courses ("How is a kernel in SVMs different from a CNN kernel?")
+#             unanswerable  plausible, but NOT in your material: the right answer is "not in your notes"
+#   question  how you would actually type it while studying
+#   answer    1-2 sentences, the key fact a correct answer must contain (empty for unanswerable)
+#   sources   every place that answers it: file path relative to the inventory root,
+#             plus page (PDF), slide (pptx), or timestamp (transcript, "mm:ss")
+#             a retrieval counts as a hit if ANY listed source is in the top 5
+#
+# The three entries below are made-up examples of the format: replace them with your own.
+
+- id: nc-01
+  course: Neural Computing
+  type: concept
+  question: Why do residual connections make very deep networks easier to train?
+  answer: The skip connection lets the gradient flow directly to earlier layers, so it doesn't vanish, and each block only has to learn a residual on top of the identity.
+  sources:
+    - file: Neural Computing/Lectures/lecture06_cnn_architectures.pdf
+      page: 23
+    - file: Neural Computing/Transcripts/lecture06.txt
+      timestamp: "41:10"
+
+- id: irl-03
+  course: Intro Reinforcement Learning
+  type: lookup
+  question: What does Dyna add on top of plain Q-learning?
+  answer: A learned model of the environment, used to run extra simulated (planning) updates after each real step.
+  sources:
+    - file: Intro Reinforcement Learning/slides/week5_model_based.pdf
+      page: 12
+
+- id: x-02
+  course: Machine Learning
+  type: unanswerable
+  question: Which slide shows the proof that random forests are consistent estimators?
+  answer: ""
+  sources: []
